@@ -18,7 +18,6 @@ import static java.util.Arrays.asList;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.fail;
 import static uk.gov.hmcts.reform.laubackend.cases.utils.NotEmptyInputParamsVerifier.verifyIdNotEmpty;
 import static uk.gov.hmcts.reform.laubackend.cases.utils.NotEmptyInputParamsVerifier.verifyRequestAccessRequestParamsPresence;
 import static uk.gov.hmcts.reform.laubackend.cases.utils.NotEmptyInputParamsVerifier.verifyRequestActionParamsAreNotEmpty;
@@ -83,125 +82,124 @@ class NotEmptyInputParamsVerifierTest {
 
     @Test
     void shouldThrowExceptionWhenStartTimeAndEndTimeProvided() {
-        try {
-            verifyRequestActionParamsAreNotEmpty(new ActionInputParamsHolder(null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    "123",
-                    "765",
-                    null,
-                    null));
-            fail("The method should have thrown InvalidRequestException when startTime and endTime input params are "
-                    + "provided");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage()).isEqualTo("Both startTime and endTime must be present "
-                    + "and at least one of the parameters (userId, caseRef, caseTypeId, caseJurisdictionId, "
-                    + "caseAction) must not be empty");
-        }
+        final ActionInputParamsHolder inputParamsHolder = new ActionInputParamsHolder(null,
+                null,
+                null,
+                null,
+                null,
+                "123",
+                "765",
+                null,
+                null);
+
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestActionParamsAreNotEmpty(inputParamsHolder));
+        assertThat(exception.getMessage())
+            .isEqualTo("Both startTime and endTime must be present "
+                + "and at least one of the parameters (userId, caseRef, caseTypeId, caseJurisdictionId, "
+                + "caseAction) must not be empty");
     }
 
     @Test
     void shouldThrowExceptionWhenStartTimeIsMissing() {
-        try {
-            verifyRequestActionParamsAreNotEmpty(new ActionInputParamsHolder(null,
-                    "123",
-                    null,
-                    null,
-                    null,
-                    null,
-                    "765",
-                    null,
-                    null));
-            fail("The method should have thrown InvalidRequestException when startTime  input param is missing");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo("Both startTime and endTime must be present "
-                    + "and at least one of the parameters (userId, caseRef, caseTypeId, caseJurisdictionId, "
-                    + "caseAction) must not be empty");
-        }
+        final ActionInputParamsHolder inputParamsHolder = new ActionInputParamsHolder(null,
+                "123",
+                null,
+                null,
+                null,
+                null,
+                "765",
+                null,
+                null);
+
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestActionParamsAreNotEmpty(inputParamsHolder));
+        assertThat(exception.getMessage())
+            .isEqualTo("Both startTime and endTime must be present "
+                + "and at least one of the parameters (userId, caseRef, caseTypeId, caseJurisdictionId, "
+                + "caseAction) must not be empty");
     }
 
     @Test
     void shouldThrowExceptionWhenEndTimeIsMissing() {
-        try {
-            verifyRequestActionParamsAreNotEmpty(new ActionInputParamsHolder(null,
-                    "123",
-                    null,
-                    null,
-                    null,
-                    "123",
-                    null,
-                    null,
-                    null));
-            fail("The method should have thrown InvalidRequestException when endTime input param is missing");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo("Both startTime and endTime must be present "
-                            + "and at least one of the parameters (userId, caseRef, caseTypeId, caseJurisdictionId, "
-                            + "caseAction) must not be empty");
-        }
+        final ActionInputParamsHolder inputParamsHolder = new ActionInputParamsHolder(null,
+                "123",
+                null,
+                null,
+                null,
+                "123",
+                null,
+                null,
+                null);
+
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestActionParamsAreNotEmpty(inputParamsHolder));
+        assertThat(exception.getMessage())
+            .isEqualTo("Both startTime and endTime must be present "
+                + "and at least one of the parameters (userId, caseRef, caseTypeId, caseJurisdictionId, "
+                + "caseAction) must not be empty");
     }
 
     @Test
     void shouldThrowExceptionWhenAllParametersAreMissing() {
-        try {
-            verifyRequestActionParamsAreNotEmpty(new ActionInputParamsHolder(null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null));
-            fail("The method should have thrown InvalidRequestException when endTime input param is missing");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo("Both startTime and endTime must be present "
-                            + "and at least one of the parameters (userId, caseRef, caseTypeId, caseJurisdictionId, "
-                            + "caseAction) must not be empty");
-        }
+        final ActionInputParamsHolder inputParamsHolder = new ActionInputParamsHolder(null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null);
+
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestActionParamsAreNotEmpty(inputParamsHolder));
+        assertThat(exception.getMessage())
+            .isEqualTo("Both startTime and endTime must be present "
+                + "and at least one of the parameters (userId, caseRef, caseTypeId, caseJurisdictionId, "
+                + "caseAction) must not be empty");
     }
 
     @Test
     void shouldThrowExceptionWhenRequestParamsAreEmptyForCaseAction() {
-        try {
-            final ActionInputParamsHolder inputParamsHolder = new ActionInputParamsHolder(null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null);
-            verifyRequestActionParamsAreNotEmpty(inputParamsHolder);
-            fail("The method should have thrown InvalidRequestException when CaseAction input params are empty");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo("Both startTime and endTime must be present "
-                            + "and at least one of the parameters (userId, caseRef, caseTypeId, caseJurisdictionId, "
-                            + "caseAction) must not be empty");
-        }
+        final ActionInputParamsHolder inputParamsHolder = new ActionInputParamsHolder(null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null);
+
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestActionParamsAreNotEmpty(inputParamsHolder));
+        assertThat(exception.getMessage())
+            .isEqualTo("Both startTime and endTime must be present "
+                + "and at least one of the parameters (userId, caseRef, caseTypeId, caseJurisdictionId, "
+                + "caseAction) must not be empty");
     }
 
     @Test
     void shouldThrowExceptionWhenPostRequestParamsAreEmptyForCaseAction() {
-        try {
-            verifyRequestActionParamsAreNotEmpty(new ActionLog("1",
-                    null,
-                    null,
-                    "4",
-                    "5",
-                    "6"));
-            fail("The method should have thrown InvalidRequestException when all required params are not populated");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo("You need to populate all required parameters - "
-                            + "userId: 1, action: null, timestamp: 6");
-        }
+        final ActionLog actionLog = new ActionLog("1",
+                null,
+                null,
+                "4",
+                "5",
+                "6");
+
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestActionParamsAreNotEmpty(actionLog));
+        assertThat(exception.getMessage())
+            .isEqualTo("You need to populate all required parameters - "
+                + "userId: 1, action: null, timestamp: 6");
     }
 
     @Test
@@ -227,93 +225,88 @@ class NotEmptyInputParamsVerifierTest {
 
     @Test
     void shouldThrowExceptionWhenGetRequestParamsWhenStartTimeEndTimeOnlyPresent() {
-        try {
-            final SearchInputParamsHolder inputParamsHolder = new SearchInputParamsHolder(null,
-                    null,
-                    "123",
-                    "4556",
-                    null,
-                    null);
-            verifyRequestSearchParamsAreNotEmpty(inputParamsHolder);
-            fail("The method should have thrown InvalidRequestException when all mandatory CaseSearch "
-                    + "params are not present");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage()).isEqualTo("Both startTime and endTime must be present "
-                    + "and at least one of the parameters (userId, caseRef) must not be empty");
-        }
+        final SearchInputParamsHolder inputParamsHolder = new SearchInputParamsHolder(null,
+                null,
+                "123",
+                "4556",
+                null,
+                null);
+
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestSearchParamsAreNotEmpty(inputParamsHolder));
+        assertThat(exception.getMessage())
+            .isEqualTo("Both startTime and endTime must be present "
+                + "and at least one of the parameters (userId, caseRef) must not be empty");
     }
 
     @Test
     void shouldThrowExceptionWhenGetRequestParamsWhenEndTimeEndTimeOnlyPresent() {
-        try {
-            final SearchInputParamsHolder inputParamsHolder = new SearchInputParamsHolder("123",
-                    null,
-                    null,
-                    "4556",
-                    null,
-                    null);
-            verifyRequestSearchParamsAreNotEmpty(inputParamsHolder);
-            fail("The method should have thrown InvalidRequestException when all mandatory CaseSearch "
-                    + "params are not present");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage()).isEqualTo("Both startTime and endTime must be present "
-                    + "and at least one of the parameters (userId, caseRef) must not be empty");
-        }
+        final SearchInputParamsHolder inputParamsHolder = new SearchInputParamsHolder("123",
+                null,
+                null,
+                "4556",
+                null,
+                null);
+
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestSearchParamsAreNotEmpty(inputParamsHolder));
+        assertThat(exception.getMessage())
+            .isEqualTo("Both startTime and endTime must be present "
+                + "and at least one of the parameters (userId, caseRef) must not be empty");
     }
 
     @Test
     void shouldThrowExceptionWhenGetRequestParamsWhenStartTimeOnlyPresent() {
-        try {
-            final SearchInputParamsHolder inputParamsHolder = new SearchInputParamsHolder("123",
-                    null,
-                    "123",
-                    null,
-                    null,
-                    null);
-            verifyRequestSearchParamsAreNotEmpty(inputParamsHolder);
-            fail("The method should have thrown InvalidRequestException when all mandatory CaseSearch "
-                    + "params are not present");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage()).isEqualTo("Both startTime and endTime must be present "
-                    + "and at least one of the parameters (userId, caseRef) must not be empty");
-        }
+        final SearchInputParamsHolder inputParamsHolder = new SearchInputParamsHolder("123",
+                null,
+                "123",
+                null,
+                null,
+                null);
+
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestSearchParamsAreNotEmpty(inputParamsHolder));
+        assertThat(exception.getMessage())
+            .isEqualTo("Both startTime and endTime must be present "
+                + "and at least one of the parameters (userId, caseRef) must not be empty");
     }
 
     @Test
     void shouldThrowExceptionWhenGetRequestParamsAreEmptyForCaseSearch() {
-        try {
-            final SearchInputParamsHolder inputParamsHolder = new SearchInputParamsHolder(null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null);
-            verifyRequestSearchParamsAreNotEmpty(inputParamsHolder);
-            fail("The method should have thrown InvalidRequestException when all mandatory CaseSearch "
-                    + "params are not present");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage()).isEqualTo("Both startTime and endTime must be present "
-                    + "and at least one of the parameters (userId, caseRef) must not be empty");
-        }
+        final SearchInputParamsHolder inputParamsHolder = new SearchInputParamsHolder(null,
+                null,
+                null,
+                null,
+                null,
+                null);
+
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestSearchParamsAreNotEmpty(inputParamsHolder));
+        assertThat(exception.getMessage())
+            .isEqualTo("Both startTime and endTime must be present "
+                + "and at least one of the parameters (userId, caseRef) must not be empty");
     }
 
     @Test
     void shouldThrowExceptionWhenRequestParamsAreEmptyForCaseSearch() {
-        try {
-            final SearchLog searchLog = new SearchLog(
-                "1",
-                asList(RandomStringUtils.insecure().next(16, "123456")),
-                null);
+        final SearchLog searchLog = new SearchLog(
+            "1",
+            asList(RandomStringUtils.insecure().next(16, "123456")),
+            null);
 
-            final CaseSearchPostRequest caseSearchPostRequest = new CaseSearchPostRequest();
-            caseSearchPostRequest.setSearchLog(searchLog);
+        final CaseSearchPostRequest caseSearchPostRequest = new CaseSearchPostRequest();
+        caseSearchPostRequest.setSearchLog(searchLog);
 
-            verifyRequestSearchParamsAreNotEmpty(caseSearchPostRequest);
-            fail("The method should have thrown InvalidRequestException when input params are empty");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage()).isEqualTo("You need to populate all "
-                    + "mandatory parameters - userId: 1, timestamp: null");
-        }
+        InvalidRequestException exception = assertThrows(
+            InvalidRequestException.class,
+            () -> verifyRequestSearchParamsAreNotEmpty(caseSearchPostRequest));
+        assertThat(exception.getMessage())
+            .isEqualTo("You need to populate all "
+                + "mandatory parameters - userId: 1, timestamp: null");
     }
 
     @Test
@@ -328,13 +321,8 @@ class NotEmptyInputParamsVerifierTest {
 
     @Test
     void shouldThrowExceptionWhenIdIsNotPresent() {
-        try {
-            verifyIdNotEmpty(null);
-            fail("The method should have thrown InvalidRequestException when id is missing");
-        } catch (final InvalidRequestException invalidRequestException) {
-            assertThat(invalidRequestException.getMessage())
-                    .isEqualTo("Id must be present");
-        }
+        InvalidRequestException exception = assertThrows(InvalidRequestException.class, () -> verifyIdNotEmpty(null));
+        assertThat(exception.getMessage()).isEqualTo("Id must be present");
     }
 
     @ParameterizedTest
