@@ -324,7 +324,7 @@ dependencies {
   testImplementation "com.github.hmcts:fortify-client:1.4.10:all"
   testImplementation "org.testcontainers:testcontainers:${versions.testcontainers}"
   testImplementation "org.testcontainers:testcontainers-postgresql:${versions.testcontainers}"
-  testImplementation "org.wiremock:wiremock-standalone:3.13.2"
+  testImplementation "org.wiremock:wiremock-standalone:3.13.3"
   testImplementation "net.serenity-bdd:serenity-core:${versions.serenity}"
   testImplementation "net.serenity-bdd:serenity-junit5:${versions.serenity}"
   testImplementation "net.serenity-bdd:serenity-rest-assured:${versions.serenity}"
