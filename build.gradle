@@ -1,6 +1,6 @@
 buildscript {
   dependencies {
-    classpath "org.flywaydb:flyway-database-postgresql:13.13.0"
+    classpath "org.flywaydb:flyway-database-postgresql:13.15.0"
   }
 }
 
@@ -256,7 +256,7 @@ repositories {
 
 def versions = [
   commonsIo         : '2.22.0',
-  flywaydb          : '13.13.0',
+  flywaydb          : '13.15.0',
   cucumber          : '8.1.0',
   gradlePitest      : '1.15.0',
   junit             : '5.12.2',
